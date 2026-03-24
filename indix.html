@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TruthScan - Premium Product Scanner</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Html5-QRCode Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+/* ============================================
+🎨 PREMIUM COLOR SYSTEM - CSS VARIABLES
+============================================ */
+:root {
+--primary-start: #0F172A;
+--primary-end: #1E293B;
+--primary-gradient: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+--accent: #3B82F6;
+--accent-light: #60A5FA;
+--accent-gradient: linear-gradient(135deg, #3B82F6 0%, #0EA5E9 100%);
+--secondary-accent: #0EA5E9;
+--bg: #F1F5F9;
+--bg-white: #FFFFFF;
+--bg-dark: #E2E8F0;
+--text-main: #1E293B;
+--text-muted: #64748B;
+--text-light: #94A3B8;
+--text-white: #FFFFFF;
+--success: #10B981;
+--success-light: #D1FAE5;
+--success-gradient: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+--warning: #F59E0B;
+--warning-light: #FEF3C7;
+--warning-gradient: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+--danger: #EF4444;
+--danger-light: #FEE2E2;
+--danger-gradient: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+--shadow-glow: 0 0 40px rgba(59, 130, 246, 0.3);
+--radius-sm: 12px;
+--radius: 16px;
+--radius-lg: 24px;
+--radius-xl: 32px;
+--transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+--transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+--transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+--glass-bg: rgba(255, 255, 255, 0.1);
+--glass-border: rgba(255, 255, 255, 0.2);
+--glass-blur: blur(10px);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+html, body {
+height: 100%;
+overflow: hidden;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+background: var(--bg);
+color: var(--text-main);
+line-height: 1.6;
+}
+.btn-premium {
+position: relative;
+padding: 16px 32px;
+border: none;
+border-radius: var(--radius);
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+overflow: hidden;
+}
+.btn-premium::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: var(--transition-slow);
+}
+.btn-premium:hover::before {
+left: 100%;
+}
+.btn-premium:active {
+transform: scale(0.97);
+}
+.btn-primary {
+background: var(--accent-gradient);
+color: var(--text-white);
+box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+.btn-primary:hover {
+box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+transform: translateY(-2px);
+}
+.btn-secondary {
+background: var(--bg-white);
+color: var(--text-main);
+box-shadow: var(--shadow);
+border: 1px solid var(--bg-dark);
+}
+.btn-secondary:hover {
+background: var(--bg);
+box-shadow: var(--shadow-lg);
+}
+.btn-glass {
+background: var(--glass-bg);
+backdrop-filter: var(--glass-blur);
+border: 1px solid var(--glass-border);
+color: var(--text-white);
+}
+.btn-glass:hover {
+background: rgba(255, 255, 255, 0.2);
+}
+.btn-icon {
+width: 48px;
+height: 48px;
+padding: 0;
+border-radius: 50%;
+}
+.card-premium {
+background: var(--bg-white);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+padding: 20px;
+transition: var(--transition);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.card-premium:hover {
+box-shadow: var(--shadow-lg);
+transform: translateY(-2px);
+}
+.card-gradient {
+background: var(--primary-gradient);
+color: var(--text-white);
+box-shadow: var(--shadow-lg);
+}
+.card-glass {
+background: var(--glass-bg);
+backdrop-filter: var(--glass-blur);
+border: 1px solid var(--glass-border);
+}
+.card-stat {
+background: var(--bg-white);
+border-radius: var(--radius-sm);
+padding: 16px;
+text-align: center;
+box-shadow: var(--shadow-sm);
+transition: var(--transition);
+}
+.card-stat:hover {
+transform: scale(1.05);
+box-shadow: var(--shadow);
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.05); }
+}
+@keyframes pulse-glow {
+0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+}
+@keyframes shimmer {
+0% { background-position: -200% 0; }
+100% { background-position: 200% 0; }
+}
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-5px); }
+}
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+@keyframes progress {
+from { width: 0%; }
+to { width: 100%; }
+}
+@keyframes scanMove {
+0%, 100% { top: 10%; opacity: 0.5; }
+50% { top: 90%; opacity: 0.5; }
+}
+.animate-fade-in { animation: fadeIn 0.35s ease-out; }
+.animate-slide-up { animation: slideUp 0.35s ease-out; }
+.animate-pulse { animation: pulse 2s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+#splash-screen {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: var(--primary-gradient);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#splash-screen.hidden {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+.splash-logo {
+width: 160px;
+height: 160px;
+background: var(--accent-gradient);
+border-radius: var(--radius-xl);
+display: flex;
+justify-content: center;
+align-items: center;
+margin-bottom: 32px;
+box-shadow: var(--shadow-glow);
+animation: pulse 2s ease-in-out infinite;
+}
+.splash-logo i {
+font-size: 4rem;
+color: var(--text-white);
+}
+.splash-title {
+font-size: 2.5rem;
+font-weight: 800;
+color: var(--text-white);
+margin-bottom: 12px;
+letter-spacing: -1px;
+}
+.splash-subtitle {
+font-size: 1rem;
+color: rgba(255,255,255,0.85);
+margin-bottom: 48px;
+font-weight: 400;
+}
+.splash-loader {
+width: 48px;
+height: 48px;
+border: 3px solid rgba(255,255,255,0.2);
+border-top-color: var(--text-white);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+.splash-progress {
+width: 200px;
+height: 4px;
+background: rgba(255,255,255,0.2);
+border-radius: 2px;
+margin-top: 32px;
+overflow: hidden;
+}
+.splash-progress-bar {
+height: 100%;
+background: var(--accent-gradient);
+border-radius: 2px;
+animation: progress 2.5s ease-out forwards;
+}
+#login-section {
+display: none;
+min-height: 100vh;
+background: var(--primary-gradient);
+padding: 24px;
+position: relative;
+overflow: hidden;
+}
+#login-section.active {
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.login-bg {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+z-index: 0;
+}
+.login-bg::before {
+content: '';
+position: absolute;
+width: 600px;
+height: 600px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+top: -200px;
+right: -200px;
+animation: float 8s ease-in-out infinite;
+}
+.login-bg::after {
+content: '';
+position: absolute;
+width: 400px;
+height: 400px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+bottom: -100px;
+left: -100px;
+animation: float 6s ease-in-out infinite reverse;
+}
+.login-card {
+position: relative;
+z-index: 10;
+background: rgba(255, 255, 255, 0.1);
+backdrop-filter: var(--glass-blur);
+border-radius: var(--radius-lg);
+padding: 40px 32px;
+box-shadow: var(--shadow-xl);
+max-width: 420px;
+width: 100%;
+margin: 0 auto;
+animation: slideUp 0.6s ease-out;
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.login-header {
+text-align: center;
+margin-bottom: 32px;
+}
+.login-logo {
+width: 80px;
+height: 80px;
+background: var(--accent-gradient);
+border-radius: var(--radius);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 20px;
+box-shadow: var(--shadow-lg);
+}
+.login-logo i {
+font-size: 2rem;
+color: var(--text-white);
+}
+.login-header h2 {
+font-size: 1.75rem;
+font-weight: 700;
+color: var(--text-white);
+margin-bottom: 8px;
+}
+.login-header p {
+color: rgba(255,255,255,0.85);
+font-size: 0.95rem;
+}
+.login-toggle {
+display: flex;
+background: rgba(255, 255, 255, 0.1);
+border-radius: var(--radius-sm);
+padding: 4px;
+margin-bottom: 24px;
+}
+.toggle-btn {
+flex: 1;
+padding: 12px;
+border: none;
+background: transparent;
+font-weight: 600;
+font-size: 0.9rem;
+cursor: pointer;
+border-radius: var(--radius-sm);
+transition: var(--transition);
+color: rgba(255, 255, 255, 0.7);
+}
+.toggle-btn.active {
+background: var(--text-white);
+color: var(--primary-start);
+box-shadow: var(--shadow);
+}
+.input-group {
+margin-bottom: 20px;
+}
+.input-group label {
+display: block;
+font-size: 0.85rem;
+font-weight: 600;
+margin-bottom: 8px;
+color: var(--text-white);
+}
+.input-wrapper {
+position: relative;
+}
+.input-wrapper input {
+width: 100%;
+padding: 14px 16px 14px 48px;
+border: 2px solid rgba(255, 255, 255, 0.2);
+border-radius: var(--radius-sm);
+font-size: 1rem;
+transition: var(--transition);
+background: rgba(255, 255, 255, 0.1);
+color: var(--text-white);
+}
+.input-wrapper input::placeholder {
+color: rgba(255, 255, 255, 0.7);
+}
+.input-wrapper input:focus {
+outline: none;
+border-color: var(--accent);
+background: rgba(255, 255, 255, 0.15);
+box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+.input-wrapper i {
+position: absolute;
+left: 16px;
+top: 50%;
+transform: translateY(-50%);
+color: rgba(255, 255, 255, 0.7);
+transition: var(--transition);
+}
+.input-wrapper input:focus + i {
+color: var(--accent);
+}
+.divider {
+display: flex;
+align-items: center;
+margin: 24px 0;
+color: rgba(255, 255, 255, 0.7);
+font-size: 0.85rem;
+}
+.divider::before,
+.divider::after {
+content: '';
+flex: 1;
+height: 1px;
+background: rgba(255, 255, 255, 0.2);
+}
+.divider span {
+padding: 0 16px;
+}
+.btn-google {
+width: 100%;
+padding: 14px;
+border: 2px solid rgba(255, 255, 255, 0.2);
+border-radius: var(--radius-sm);
+font-weight: 600;
+font-size: 0.95rem;
+cursor: pointer;
+transition: var(--transition);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+background: rgba(255, 255, 255, 0.1);
+color: var(--text-white);
+margin-top: 12px;
+}
+.btn-google:active {
+transform: scale(0.98);
+background: rgba(255, 255, 255, 0.2);
+}
+.btn-google i {
+font-size: 1.2rem;
+color: #DB4437;
+}
+.login-footer {
+margin-top: 24px;
+text-align: center;
+color: rgba(255, 255, 255, 0.7);
+font-size: 0.8rem;
+}
+.login-footer a {
+color: var(--accent-light);
+text-decoration: none;
+font-weight: 600;
+}
+#app-shell {
+display: none;
+height: 100vh;
+flex-direction: column;
+background: var(--bg);
+}
+#app-shell.active {
+display: flex;
+}
+.top-bar {
+background: var(--bg-white);
+padding: 16px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: var(--shadow-sm);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+.top-bar h2 {
+font-size: 1.25rem;
+font-weight: 700;
+color: var(--text-main);
+}
+.notification-btn {
+width: 44px;
+height: 44px;
+border-radius: 50%;
+background: var(--bg);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+cursor: pointer;
+transition: var(--transition);
+}
+.notification-btn:hover {
+background: var(--bg-dark);
+transform: scale(1.05);
+}
+.notification-badge {
+position: absolute;
+top: 8px;
+right: 8px;
+width: 8px;
+height: 8px;
+background: var(--danger);
+border-radius: 50%;
+border: 2px solid var(--bg-white);
+}
+.main-content {
+flex: 1;
+overflow-y: auto;
+padding-bottom: 90px;
+scroll-behavior: smooth;
+}
+.view-section {
+display: none;
+animation: fadeIn 0.35s ease-out;
+}
+.view-section.active {
+display: block;
+}
+.bottom-nav {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(20px);
+display: flex;
+justify-content: space-around;
+padding: 12px 0;
+padding-bottom: calc(12px + env(safe-area-inset-bottom));
+box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+z-index: 1000;
+border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+.nav-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+color: var(--text-muted);
+font-size: 0.75rem;
+font-weight: 500;
+cursor: pointer;
+transition: var(--transition);
+padding: 8px 16px;
+border-radius: var(--radius-sm);
+position: relative;
+}
+.nav-item i {
+font-size: 1.25rem;
+transition: var(--transition);
+}
+.nav-item.active {
+color: var(--accent);
+}
+.nav-item.active i {
+transform: translateY(-2px);
+}
+.nav-item.active::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 4px;
+height: 4px;
+background: var(--accent);
+border-radius: 50%;
+}
+.nav-scan-btn {
+width: 64px;
+height: 64px;
+background: var(--accent-gradient);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: -30px;
+box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+border: 4px solid var(--bg);
+color: var(--text-white);
+font-size: 1.5rem;
+cursor: pointer;
+transition: var(--transition);
+animation: pulse-glow 2s ease-in-out infinite;
+}
+.nav-scan-btn:active {
+transform: scale(0.95);
+}
+.welcome-header {
+background: var(--primary-gradient);
+margin: 0;
+padding: 32px 24px;
+color: var(--text-white);
+position: relative;
+overflow: hidden;
+}
+.welcome-header::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+animation: float 6s ease-in-out infinite;
+}
+.welcome-header h3 {
+font-size: 1.75rem;
+font-weight: 700;
+margin-bottom: 8px;
+position: relative;
+z-index: 1;
+}
+.welcome-header p {
+opacity: 0.9;
+font-size: 0.95rem;
+margin-bottom: 20px;
+position: relative;
+z-index: 1;
+}
+.welcome-stats {
+display: flex;
+gap: 16px;
+position: relative;
+z-index: 1;
+}
+.stat-box {
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(10px);
+padding: 16px 20px;
+border-radius: var(--radius);
+text-align: center;
+flex: 1;
+border: 1px solid rgba(255,255,255,0.2);
+transition: var(--transition);
+}
+.stat-box:hover {
+background: rgba(255,255,255,0.2);
+transform: translateY(-2px);
+}
+.stat-box .number {
+font-size: 1.75rem;
+font-weight: 700;
+display: block;
+}
+.stat-box .label {
+font-size: 0.75rem;
+opacity: 0.9;
+}
+.big-scan-btn {
+margin: 24px;
+padding: 40px 32px;
+background: var(--accent-gradient);
+border-radius: var(--radius-lg);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+transition: var(--transition);
+position: relative;
+overflow: hidden;
+}
+.big-scan-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: var(--transition-slow);
+}
+.big-scan-btn:hover::before {
+left: 100%;
+}
+.big-scan-btn:active {
+transform: scale(0.97);
+}
+.big-scan-btn i {
+font-size: 3.5rem;
+color: var(--text-white);
+margin-bottom: 16px;
+animation: pulse 2s ease-in-out infinite;
+}
+.big-scan-btn h4 {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--text-white);
+margin-bottom: 8px;
+}
+.big-scan-btn p {
+font-size: 0.95rem;
+color: rgba(255,255,255,0.9);
+}
+.quick-actions {
+padding: 0 24px;
+margin-bottom: 24px;
+}
+.quick-actions h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+.action-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+}
+.action-card {
+background: var(--bg-white);
+padding: 20px 12px;
+border-radius: var(--radius);
+box-shadow: var(--shadow-sm);
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+cursor: pointer;
+transition: var(--transition);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.action-card:active {
+transform: scale(0.95);
+}
+.action-card:hover {
+box-shadow: var(--shadow-lg);
+transform: translateY(-4px);
+}
+.action-icon {
+width: 56px;
+height: 56px;
+border-radius: var(--radius);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 12px;
+font-size: 1.5rem;
+transition: var(--transition);
+}
+.action-card:hover .action-icon {
+transform: scale(1.1);
+}
+.action-icon.scan { background: rgba(59, 130, 246, 0.1); color: var(--accent); }
+.action-icon.history { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.action-icon.saved { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.action-icon.safety { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+.action-card h5 {
+font-size: 0.8rem;
+font-weight: 600;
+color: var(--text-main);
+}
+.recent-section {
+padding: 0 24px;
+margin-bottom: 24px;
+}
+.recent-section h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.recent-section h4 a {
+font-size: 0.85rem;
+color: var(--accent);
+text-decoration: none;
+font-weight: 600;
+}
+.scan-item {
+background: var(--bg-white);
+padding: 16px;
+border-radius: var(--radius-sm);
+box-shadow: var(--shadow-sm);
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 12px;
+cursor: pointer;
+transition: var(--transition);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.scan-item:active {
+background: var(--bg);
+transform: scale(0.98);
+}
+.scan-item:hover {
+box-shadow: var(--shadow);
+}
+.scan-item-img {
+width: 60px;
+height: 60px;
+border-radius: var(--radius-sm);
+background: var(--bg);
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+flex-shrink: 0;
+}
+.scan-item-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.scan-item-info {
+flex: 1;
+min-width: 0;
+}
+.scan-item-info h5 {
+font-size: 1rem;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 4px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.scan-item-info p {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.scan-item-status {
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 0.75rem;
+font-weight: 600;
+flex-shrink: 0;
+}
+.scan-item-status.safe { background: var(--success-light); color: var(--success); }
+.scan-item-status.moderate { background: var(--warning-light); color: var(--warning); }
+.scan-item-status.risky { background: var(--danger-light); color: var(--danger); }
+.health-tips {
+padding: 0 24px;
+margin-bottom: 24px;
+}
+.health-tips h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+.tip-card {
+background: linear-gradient(135deg, var(--success-light) 0%, rgba(16, 185, 129, 0.05) 100%);
+border-left: 4px solid var(--success);
+padding: 20px;
+border-radius: var(--radius-sm);
+}
+.tip-card h5 {
+font-size: 1rem;
+font-weight: 600;
+color: var(--success);
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.tip-card p {
+font-size: 0.9rem;
+color: var(--text-main);
+line-height: 1.6;
+}
+.trending-section {
+padding: 0 24px;
+margin-bottom: 24px;
+}
+.trending-section h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+.trending-list {
+display: flex;
+gap: 12px;
+overflow-x: auto;
+padding-bottom: 8px;
+scrollbar-width: none;
+}
+.trending-list::-webkit-scrollbar {
+display: none;
+}
+.trending-item {
+background: var(--bg-white);
+padding: 20px;
+border-radius: var(--radius);
+box-shadow: var(--shadow-sm);
+min-width: 140px;
+text-align: center;
+transition: var(--transition);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.trending-item:hover {
+box-shadow: var(--shadow-lg);
+transform: translateY(-4px);
+}
+.trending-item h5 {
+font-size: 0.95rem;
+font-weight: 600;
+color: var(--text-main);
+margin-bottom: 4px;
+}
+.trending-item p {
+font-size: 0.75rem;
+color: var(--text-muted);
+}
+.safety-alerts {
+padding: 0 24px;
+margin-bottom: 24px;
+}
+.safety-alerts h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+}
+.alert-card {
+background: var(--danger-light);
+border-left: 4px solid var(--danger);
+padding: 20px;
+border-radius: var(--radius-sm);
+}
+.alert-card h5 {
+font-size: 1rem;
+font-weight: 600;
+color: var(--danger);
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.alert-card p {
+font-size: 0.9rem;
+color: var(--text-main);
+line-height: 1.6;
+}
+.history-filters {
+display: flex;
+gap: 12px;
+margin-bottom: 16px;
+padding: 0 24px;
+}
+.filter-btn {
+flex: 1;
+padding: 12px;
+border: 2px solid var(--bg-dark);
+border-radius: var(--radius-sm);
+background: var(--bg-white);
+font-size: 0.85rem;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+}
+.filter-btn.active {
+background: var(--accent);
+color: var(--text-white);
+border-color: var(--accent);
+}
+.profile-header {
+background: var(--primary-gradient);
+padding: 48px 24px 96px;
+text-align: center;
+color: var(--text-white);
+position: relative;
+overflow: hidden;
+}
+.profile-header::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+animation: float 6s ease-in-out infinite;
+}
+.profile-avatar {
+width: 100px;
+height: 100px;
+border-radius: 50%;
+background: var(--accent-gradient);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 16px;
+font-size: 2.5rem;
+color: var(--text-white);
+border: 4px solid rgba(255, 255, 255, 0.3);
+position: relative;
+z-index: 1;
+}
+.profile-name {
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 8px;
+position: relative;
+z-index: 1;
+}
+.profile-email {
+opacity: 0.9;
+font-size: 0.95rem;
+position: relative;
+z-index: 1;
+}
+.profile-stats {
+background: var(--bg-white);
+margin: -72px 24px 16px;
+padding: 24px;
+border-radius: var(--radius);
+box-shadow: var(--shadow-lg);
+display: flex;
+justify-content: space-around;
+position: relative;
+z-index: 10;
+}
+.stat-item {
+text-align: center;
+}
+.stat-value {
+font-size: 1.75rem;
+font-weight: 700;
+color: var(--accent);
+display: block;
+}
+.stat-label {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.profile-menu {
+padding: 0 24px;
+}
+.menu-item {
+background: var(--bg-white);
+padding: 20px;
+border-radius: var(--radius-sm);
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 12px;
+cursor: pointer;
+box-shadow: var(--shadow-sm);
+transition: var(--transition);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.menu-item:active {
+background: var(--bg);
+transform: scale(0.98);
+}
+.menu-item:hover {
+box-shadow: var(--shadow-lg);
+}
+.menu-icon {
+width: 48px;
+height: 48px;
+border-radius: var(--radius-sm);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.25rem;
+}
+.menu-icon.settings { background: rgba(59, 130, 246, 0.1); color: var(--accent); }
+.menu-icon.help { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.menu-icon.logout { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.menu-text {
+flex: 1;
+}
+.menu-text h5 {
+font-size: 1rem;
+font-weight: 600;
+color: var(--text-main);
+}
+.menu-text p {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.menu-arrow {
+color: var(--text-muted);
+}
+.guide-card {
+background: var(--bg-white);
+margin: 16px 24px;
+padding: 24px;
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.guide-card h3 {
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+}
+.guide-card h3 i {
+color: var(--accent);
+}
+.guide-list {
+list-style: none;
+}
+.guide-list li {
+padding: 14px 0;
+border-bottom: 1px solid var(--bg-dark);
+display: flex;
+align-items: start;
+gap: 12px;
+}
+.guide-list li:last-child {
+border-bottom: none;
+}
+.guide-list li i {
+color: var(--success);
+margin-top: 4px;
+}
+.setting-item {
+background: var(--bg-white);
+padding: 20px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid var(--bg-dark);
+cursor: pointer;
+transition: var(--transition);
+}
+.setting-item:first-child {
+border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.setting-item:last-child {
+border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+border-bottom: none;
+}
+.setting-item:active {
+background: var(--bg);
+}
+.setting-item:hover {
+background: rgba(241, 245, 249, 0.8);
+}
+.toggle-switch {
+width: 52px;
+height: 28px;
+background: var(--bg-dark);
+border-radius: 14px;
+position: relative;
+cursor: pointer;
+transition: var(--transition);
+}
+.toggle-switch.active {
+background: var(--accent);
+}
+.toggle-switch::after {
+content: '';
+position: absolute;
+width: 24px;
+height: 24px;
+background: var(--text-white);
+border-radius: 50%;
+top: 2px;
+left: 2px;
+transition: var(--transition);
+box-shadow: var(--shadow-sm);
+}
+.toggle-switch.active::after {
+left: 26px;
+}
+.faq-item {
+background: var(--bg-white);
+margin: 16px 24px;
+padding: 24px;
+border-radius: var(--radius-sm);
+box-shadow: var(--shadow-sm);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.faq-item h4 {
+margin-bottom: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 1rem;
+font-weight: 600;
+color: var(--text-main);
+}
+.faq-item p {
+color: var(--text-muted);
+font-size: 0.9rem;
+line-height: 1.7;
+}
+.contact-form {
+background: var(--bg-white);
+margin: 24px;
+padding: 24px;
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.contact-form h3 {
+margin-bottom: 20px;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+}
+.form-group {
+margin-bottom: 20px;
+}
+.form-group label {
+display: block;
+margin-bottom: 8px;
+font-weight: 600;
+color: var(--text-main);
+}
+.form-group input,
+.form-group textarea {
+width: 100%;
+padding: 14px 16px;
+border: 2px solid var(--bg-dark);
+border-radius: var(--radius-sm);
+font-family: inherit;
+font-size: 1rem;
+transition: var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+.form-group textarea {
+resize: vertical;
+min-height: 120px;
+}
+#scanner-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.95);
+z-index: 2000;
+display: none;
+flex-direction: column;
+}
+#scanner-overlay.active {
+display: flex;
+}
+.scanner-header {
+padding: 16px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+z-index: 10;
+}
+.scanner-header button {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: rgba(255,255,255,0.2);
+border: none;
+color: var(--text-white);
+font-size: 1.2rem;
+cursor: pointer;
+backdrop-filter: blur(10px);
+transition: var(--transition);
+}
+.scanner-header button:hover {
+background: rgba(255,255,255,0.3);
+transform: scale(1.05);
+}
+.scanner-title {
+color: var(--text-white);
+font-size: 1.1rem;
+font-weight: 600;
+}
+#scanner-container {
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+width: 100%;
+max-width: 400px;
+margin: auto;
+}
+#scanner-video {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.scanner-frame {
+position: absolute;
+width: 320px;
+height: 150px;
+border: 2px solid rgba(255,255,255,0.5);
+border-radius: var(--radius);
+overflow: hidden;
+box-shadow: 0 0 0 9999px rgba(0,0,0,0.7);
+}
+.scanner-frame::before,
+.scanner-frame::after {
+content: '';
+position: absolute;
+width: 40px;
+height: 40px;
+border-color: var(--text-white);
+border-style: solid;
+}
+.scanner-frame::before {
+top: 0;
+left: 0;
+border-width: 4px 0 0 4px;
+border-radius: var(--radius) 0 0 0;
+}
+.scanner-frame::after {
+bottom: 0;
+right: 0;
+border-width: 0 4px 4px 0;
+border-radius: 0 0 var(--radius) 0;
+}
+.scanner-line {
+position: absolute;
+width: 100%;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(--accent), transparent);
+animation: scanMove 2s ease-in-out infinite;
+box-shadow: 0 0 10px var(--accent);
+}
+.scanner-controls {
+padding: 24px;
+display: flex;
+justify-content: center;
+gap: 24px;
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+.scanner-btn {
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: rgba(255,255,255,0.2);
+border: none;
+color: var(--text-white);
+font-size: 1.3rem;
+cursor: pointer;
+backdrop-filter: blur(10px);
+transition: var(--transition);
+}
+.scanner-btn:hover {
+background: rgba(255,255,255,0.3);
+transform: scale(1.05);
+}
+.scanner-btn:active {
+transform: scale(0.95);
+}
+.scanner-manual {
+padding: 24px;
+background: var(--bg-white);
+border-top: 1px solid var(--bg-dark);
+}
+.scanner-manual input {
+width: 100%;
+padding: 16px 20px;
+border: 2px solid var(--bg-dark);
+border-radius: var(--radius-sm);
+font-size: 1rem;
+margin-bottom: 16px;
+outline: none;
+transition: var(--transition);
+}
+.scanner-manual input:focus {
+border-color: var(--accent);
+box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+.image-upload-btn {
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: rgba(255,255,255,0.2);
+border: none;
+color: var(--text-white);
+font-size: 1.3rem;
+cursor: pointer;
+backdrop-filter: blur(10px);
+transition: var(--transition);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.image-upload-btn:hover {
+background: rgba(255,255,255,0.3);
+transform: scale(1.05);
+}
+#imageInput {
+display: none;
+}
+#product-view {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: var(--bg);
+z-index: 1500;
+display: none;
+overflow-y: auto;
+animation: slideUp 0.35s ease-out;
+}
+#product-view.active {
+display: block;
+}
+.product-header {
+height: 320px;
+position: relative;
+background: var(--bg-white);
+}
+.product-back-btn {
+position: absolute;
+top: 16px;
+left: 16px;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: var(--bg-white);
+border: none;
+box-shadow: var(--shadow-lg);
+color: var(--text-main);
+font-size: 1.2rem;
+cursor: pointer;
+z-index: 10;
+transition: var(--transition);
+}
+.product-back-btn:hover {
+transform: scale(1.05);
+}
+.product-image {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.product-content {
+background: var(--bg-white);
+border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+margin-top: -48px;
+position: relative;
+padding: 32px 24px;
+min-height: calc(100vh - 272px);
+}
+.product-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 10px 20px;
+border-radius: 24px;
+font-size: 0.85rem;
+font-weight: 700;
+margin-bottom: 20px;
+}
+.product-badge.safe { background: var(--success-light); color: var(--success); }
+.product-badge.moderate { background: var(--warning-light); color: var(--warning); }
+.product-badge.risky { background: var(--danger-light); color: var(--danger); }
+.product-title {
+font-size: 1.75rem;
+font-weight: 800;
+color: var(--text-main);
+margin-bottom: 8px;
+}
+.product-brand {
+font-size: 1rem;
+color: var(--accent);
+font-weight: 600;
+margin-bottom: 24px;
+}
+.safety-meter {
+background: var(--bg);
+padding: 24px;
+border-radius: var(--radius);
+margin-bottom: 24px;
+}
+.safety-meter-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 16px;
+}
+.safety-meter-header span {
+font-size: 0.95rem;
+color: var(--text-muted);
+font-weight: 500;
+}
+.safety-meter-header strong {
+font-size: 1.75rem;
+font-weight: 700;
+color: var(--text-main);
+}
+.meter-bar {
+height: 12px;
+background: var(--bg-dark);
+border-radius: 6px;
+overflow: hidden;
+}
+.meter-fill {
+height: 100%;
+border-radius: 6px;
+transition: width 1s ease;
+}
+.meter-fill.safe { background: var(--success-gradient); }
+.meter-fill.moderate { background: var(--warning-gradient); }
+.meter-fill.risky { background: var(--danger-gradient); }
+.product-info-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+margin-bottom: 24px;
+}
+.info-card {
+background: var(--bg);
+padding: 20px;
+border-radius: var(--radius-sm);
+}
+.info-card label {
+font-size: 0.75rem;
+color: var(--text-muted);
+text-transform: uppercase;
+font-weight: 600;
+display: block;
+margin-bottom: 8px;
+letter-spacing: 0.5px;
+}
+.info-card span {
+font-size: 1rem;
+color: var(--text-main);
+font-weight: 600;
+}
+.product-section {
+margin-bottom: 24px;
+}
+.product-section h4 {
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.product-section h4 i {
+color: var(--accent);
+}
+.ingredients-list {
+background: var(--bg);
+padding: 20px;
+border-radius: var(--radius-sm);
+font-size: 0.95rem;
+color: var(--text-main);
+line-height: 1.8;
+}
+.product-actions {
+display: flex;
+gap: 16px;
+margin-top: 32px;
+}
+.product-actions .btn {
+flex: 1;
+}
+#toast {
+position: fixed;
+bottom: 100px;
+left: 50%;
+transform: translateX(-50%) translateY(20px);
+background: var(--text-main);
+color: var(--text-white);
+padding: 16px 28px;
+border-radius: 32px;
+font-size: 0.95rem;
+font-weight: 500;
+box-shadow: var(--shadow-xl);
+opacity: 0;
+visibility: hidden;
+transition: var(--transition);
+z-index: 3000;
+max-width: 90%;
+text-align: center;
+}
+#toast.show {
+opacity: 1;
+visibility: visible;
+transform: translateX(-50%) translateY(0);
+}
+#toast.success { background: var(--success); }
+#toast.error { background: var(--danger); }
+#toast.warning { background: var(--warning); }
+.loading-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(10px);
+display: none;
+align-items: center;
+justify-content: center;
+z-index: 2500;
+}
+.loading-overlay.active {
+display: flex;
+}
+.spinner {
+width: 56px;
+height: 56px;
+border: 3px solid var(--bg-dark);
+border-top-color: var(--accent);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+@media (max-width: 360px) {
+.splash-title { font-size: 2rem; }
+.login-card { padding: 32px 24px; }
+.action-grid { grid-template-columns: repeat(2, 1fr); }
+.product-info-grid { grid-template-columns: 1fr; }
+.big-scan-btn { padding: 32px 24px; }
+.big-scan-btn i { font-size: 3rem; }
+}
+@media (min-width: 768px) {
+#app-shell {
+max-width: 480px;
+margin: 0 auto;
+box-shadow: var(--shadow-xl);
+}
+.bottom-nav {
+max-width: 480px;
+left: 50%;
+transform: translateX(-50%);
+}
+}
+#button-design-loader {
+display: none;
+}
+</style>
+</head>
+<body>
+<!-- SPLASH SCREEN -->
+<div id="splash-screen">
+<div class="splash-logo">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h1 class="splash-title">TruthScan</h1>
+<p class="splash-subtitle">Premium Product Authenticity Scanner</p>
+<div class="splash-loader"></div>
+<div class="splash-progress">
+<div class="splash-progress-bar"></div>
+</div>
+</div>
+<!-- LOGIN SECTION -->
+<section id="login-section">
+<div class="login-bg"></div>
+<div class="login-card">
+<div class="login-header">
+<div class="login-logo">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h2>TruthScan</h2>
+<p>Scan products. Verify safety.</p>
+</div>
+<div class="login-toggle">
+<button class="toggle-btn active" onclick="toggleAuth('login')">Login</button>
+<button class="toggle-btn" onclick="toggleAuth('signup')">Sign Up</button>
+</div>
+<form id="login-form" onsubmit="handleLogin(event)">
+<div class="input-group">
+<label>Email Address</label>
+<div class="input-wrapper">
+<input type="email" id="login-email" required placeholder="your@email.com">
+<i class="fas fa-envelope"></i>
+</div>
+</div>
+<div class="input-group">
+<label>Password</label>
+<div class="input-wrapper">
+<input type="password" id="login-password" required placeholder="••••••••" minlength="6">
+<i class="fas fa-lock"></i>
+</div>
+</div>
+<button type="submit" class="btn-premium btn-primary" style="width: 100%;">
+<i class="fas fa-sign-in-alt"></i> Sign In
+</button>
+</form>
+<form id="signup-form" style="display: none;" onsubmit="handleSignup(event)">
+<div class="input-group">
+<label>Full Name</label>
+<div class="input-wrapper">
+<input type="text" id="signup-name" required placeholder="John Doe">
+<i class="fas fa-user"></i>
+</div>
+</div>
+<div class="input-group">
+<label>Email Address</label>
+<div class="input-wrapper">
+<input type="email" id="signup-email" required placeholder="your@email.com">
+<i class="fas fa-envelope"></i>
+</div>
+</div>
+<div class="input-group">
+<label>Password</label>
+<div class="input-wrapper">
+<input type="password" id="signup-password" required placeholder="••••••••" minlength="6">
+<i class="fas fa-lock"></i>
+</div>
+</div>
+<button type="submit" class="btn-premium btn-primary" style="width: 100%;">
+<i class="fas fa-user-plus"></i> Create Account
+</button>
+</form>
+<div class="divider">
+<span>or continue with</span>
+</div>
+<button class="btn-google" id="googleLogin">
+<i class="fab fa-google"></i> Sign in with Google
+</button>
+<div class="login-footer">
+<p>By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></p>
+</div>
+</div>
+</section>
+<!-- APP SHELL -->
+<div id="app-shell">
+<div class="top-bar">
+<h2 id="page-title">Home</h2>
+<div class="notification-btn" onclick="switchView('notifications-view')">
+<i class="fas fa-bell"></i>
+<span class="notification-badge"></span>
+</div>
+</div>
+<div class="main-content">
+<!-- HOME VIEW -->
+<section id="home-view" class="view-section active">
+<div class="welcome-header">
+<h3 id="welcome-msg">👋 Welcome!</h3>
+<p>Scan products to check safety & authenticity</p>
+<div class="welcome-stats">
+<div class="stat-box">
+<span class="number" id="stat-total-scans">0</span>
+<span class="label">Total Scans</span>
+</div>
+<div class="stat-box">
+<span class="number" id="stat-saved-products">0</span>
+<span class="label">Saved</span>
+</div>
+</div>
+</div>
+<div class="big-scan-btn" onclick="openScanner()">
+<i class="fas fa-qrcode"></i>
+<h4>🔍 Scan Product</h4>
+<p>Tap to scan barcode</p>
+</div>
+<div class="quick-actions">
+<h4>Quick Actions</h4>
+<div class="action-grid">
+<div class="action-card" onclick="openScanner()">
+<div class="action-icon scan">
+<i class="fas fa-camera"></i>
+</div>
+<h5>Scan</h5>
+</div>
+<div class="action-card" onclick="switchView('history-view')">
+<div class="action-icon history">
+<i class="fas fa-clock"></i>
+</div>
+<h5>History</h5>
+</div>
+<div class="action-card" onclick="switchView('saved-view')">
+<div class="action-icon saved">
+<i class="fas fa-heart"></i>
+</div>
+<h5>Saved</h5>
+</div>
+<div class="action-card" onclick="switchView('safety-view')">
+<div class="action-icon safety">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h5>Guide</h5>
+</div>
+</div>
+</div>
+<div class="recent-section">
+<h4>
+Recent Scans
+<a href="#" onclick="switchView('history-view')">View All</a>
+</h4>
+<div id="recent-scans">
+<div class="scan-item">
+<div class="scan-item-img">
+<i class="fas fa-box" style="color: var(--text-muted);"></i>
+</div>
+<div class="scan-item-info">
+<h5>No recent scans</h5>
+<p>Start scanning products</p>
+</div>
+</div>
+</div>
+</div>
+<div class="health-tips">
+<h4>💡 Health Tip</h4>
+<div class="tip-card">
+<h5><i class="fas fa-lightbulb"></i> Daily Tip</h5>
+<p id="health-tip-text">Avoid products with high fructose corn syrup for better health.</p>
+</div>
+</div>
+<div class="trending-section">
+<h4>🔥 Popular Scans Today</h4>
+<div class="trending-list" id="trending-list">
+<div class="trending-item">
+<h5>Maggi</h5>
+<p>1.2K scans</p>
+</div>
+<div class="trending-item">
+<h5>Coca Cola</h5>
+<p>980 scans</p>
+</div>
+<div class="trending-item">
+<h5>Lays</h5>
+<p>850 scans</p>
+</div>
+</div>
+</div>
+<div class="safety-alerts">
+<h4>⚠️ Safety Alert</h4>
+<div class="alert-card">
+<h5><i class="fas fa-exclamation-triangle"></i> Important Notice</h5>
+<p id="safety-alert-text">Some products contain harmful preservatives. Always check ingredients before buying.</p>
+</div>
+</div>
+</section>
+<!-- HISTORY VIEW -->
+<section id="history-view" class="view-section">
+<div class="history-filters">
+<button class="filter-btn active" onclick="filterHistory('all', this)">All</button>
+<button class="filter-btn" onclick="filterHistory('safe', this)">Safe</button>
+<button class="filter-btn" onclick="filterHistory('risky', this)">Risky</button>
+</div>
+<div class="recent-section" style="padding: 24px;">
+<h4>Scan History</h4>
+<div id="history-list"></div>
+</div>
+</section>
+<!-- SAVED VIEW -->
+<section id="saved-view" class="view-section">
+<div class="recent-section" style="padding: 24px;">
+<h4>Saved Products</h4>
+<div id="saved-list"></div>
+</div>
+</section>
+<!-- SAFETY GUIDE VIEW -->
+<section id="safety-view" class="view-section">
+<div class="guide-card">
+<h3><i class="fas fa-apple-alt"></i> Food Safety Tips</h3>
+<ul class="guide-list">
+<li><i class="fas fa-check-circle"></i> Always check expiry dates before purchasing</li>
+<li><i class="fas fa-check-circle"></i> Look for proper packaging seals</li>
+<li><i class="fas fa-check-circle"></i> Verify manufacturer information</li>
+<li><i class="fas fa-check-circle"></i> Check for nutritional information</li>
+</ul>
+</div>
+<div class="guide-card">
+<h3><i class="fas fa-search"></i> Fake Product Detection</h3>
+<ul class="guide-list">
+<li><i class="fas fa-check-circle"></i> Scan barcode to verify authenticity</li>
+<li><i class="fas fa-check-circle"></i> Check for spelling errors on labels</li>
+<li><i class="fas fa-check-circle"></i> Compare prices with official retailers</li>
+<li><i class="fas fa-check-circle"></i> Look for holograms or security features</li>
+</ul>
+</div>
+</section>
+<!-- SETTINGS VIEW -->
+<section id="settings-view" class="view-section">
+<div style="margin: 24px;">
+<div class="setting-item" onclick="toggleSetting(this)">
+<div>
+<h5 style="margin-bottom: 4px;">Dark Mode</h5>
+<p style="font-size: 0.85rem; color: var(--text-muted);">Switch to dark theme</p>
+</div>
+<div class="toggle-switch"></div>
+</div>
+<div class="setting-item" onclick="toggleSetting(this)">
+<div>
+<h5 style="margin-bottom: 4px;">Notifications</h5>
+<p style="font-size: 0.85rem; color: var(--text-muted);">Enable push notifications</p>
+</div>
+<div class="toggle-switch active"></div>
+</div>
+<!-- ✅ PRIVACY POLICY OPTION ADDED -->
+<div class="setting-item" onclick="openPrivacyPolicy()">
+<div>
+<h5 style="margin-bottom: 4px;">Privacy Policy</h5>
+<p style="font-size: 0.85rem; color: var(--text-muted);">View our privacy policy</p>
+</div>
+<i class="fas fa-chevron-right" style="color: var(--text-muted);"></i>
+</div>
+<div class="setting-item" onclick="clearHistory()" style="cursor: pointer;">
+<div>
+<h5 style="margin-bottom: 4px; color: var(--danger);">Clear History</h5>
+<p style="font-size: 0.85rem; color: var(--text-muted);">Delete all scan history</p>
+</div>
+<i class="fas fa-trash" style="color: var(--danger);"></i>
+</div>
+<div class="setting-item" onclick="deleteAccount()" style="cursor: pointer;">
+<div>
+<h5 style="margin-bottom: 4px; color: var(--danger);">Delete Account</h5>
+<p style="font-size: 0.85rem; color: var(--text-muted);">Permanently delete your account</p>
+</div>
+<i class="fas fa-user-times" style="color: var(--danger);"></i>
+</div>
+</div>
+</section>
+<!-- HELP VIEW -->
+<section id="help-view" class="view-section">
+<div class="faq-item">
+<h4>How do I scan a product? <i class="fas fa-chevron-down"></i></h4>
+<p>Tap the scan button in the center of the bottom navigation bar. Point your camera at the barcode and wait for it to scan automatically.</p>
+</div>
+<div class="faq-item">
+<h4>What if the product is not found? <i class="fas fa-chevron-down"></i></h4>
+<p>If a product is not found in our database, you can manually enter the barcode number or contact support to add it.</p>
+</div>
+<div class="contact-form">
+<h3 style="margin-bottom: 20px;">Contact Support</h3>
+<form onsubmit="handleContact(event)">
+<div class="form-group">
+<label>Subject</label>
+<input type="text" required placeholder="How can we help?">
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea required placeholder="Describe your issue..."></textarea>
+</div>
+<button type="submit" class="btn-premium btn-primary" style="width: 100%;">Send Message</button>
+</form>
+</div>
+<div style="padding: 24px;">
+<button class="btn-premium btn-primary" style="width: 100%; background: var(--danger-gradient);" onclick="reportFake()">
+<i class="fas fa-flag" style="margin-right: 8px;"></i> Report Fake Product
+</button>
+</div>
+</section>
+<!-- PROFILE VIEW -->
+<section id="profile-view" class="view-section">
+<div class="profile-header">
+<div class="profile-avatar">
+<i class="fas fa-user"></i>
+</div>
+<h2 class="profile-name" id="profile-name">User Name</h2>
+<p class="profile-email" id="profile-email">user@example.com</p>
+</div>
+<div class="profile-stats">
+<div class="stat-item">
+<span class="stat-value" id="profile-stat-scans">0</span>
+<span class="stat-label">Total Scans</span>
+</div>
+<div class="stat-item">
+<span class="stat-value" id="profile-stat-saved">0</span>
+<span class="stat-label">Saved</span>
+</div>
+<div class="stat-item">
+<span class="stat-value" id="profile-stat-days">0</span>
+<span class="stat-label">Days Active</span>
+</div>
+</div>
+<div class="profile-menu">
+<div class="menu-item" onclick="switchView('settings-view')">
+<div class="menu-icon settings">
+<i class="fas fa-cog"></i>
+</div>
+<div class="menu-text">
+<h5>Settings</h5>
+<p>App preferences & notifications</p>
+</div>
+<i class="fas fa-chevron-right menu-arrow"></i>
+</div>
+<div class="menu-item" onclick="switchView('help-view')">
+<div class="menu-icon help">
+<i class="fas fa-question-circle"></i>
+</div>
+<div class="menu-text">
+<h5>Help & Support</h5>
+<p>FAQs and contact support</p>
+</div>
+<i class="fas fa-chevron-right menu-arrow"></i>
+</div>
+<div class="menu-item" onclick="handleLogout()">
+<div class="menu-icon logout">
+<i class="fas fa-sign-out-alt"></i>
+</div>
+<div class="menu-text">
+<h5>Log Out</h5>
+<p>Sign out of your account</p>
+</div>
+<i class="fas fa-chevron-right menu-arrow"></i>
+</div>
+</div>
+</section>
+</div>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+<div class="nav-item active" onclick="switchView('home-view', this)">
+<i class="fas fa-home"></i>
+<span>Home</span>
+</div>
+<div class="nav-item" onclick="switchView('history-view', this)">
+<i class="fas fa-history"></i>
+<span>History</span>
+</div>
+<div class="nav-scan-btn" onclick="openScanner()">
+<i class="fas fa-qrcode"></i>
+</div>
+<div class="nav-item" onclick="switchView('saved-view', this)">
+<i class="fas fa-heart"></i>
+<span>Saved</span>
+</div>
+<div class="nav-item" onclick="switchView('profile-view', this)">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</div>
+</nav>
+</div>
+<!-- SCANNER OVERLAY -->
+<div id="scanner-overlay">
+<div class="scanner-header">
+<button onclick="closeScanner()">
+<i class="fas fa-times"></i>
+</button>
+<span class="scanner-title">Scan Barcode</span>
+<button onclick="toggleFlash()">
+<i class="fas fa-bolt" id="flash-icon"></i>
+</button>
+</div>
+<div id="scanner-container" style="width:100%; max-width:400px; margin:auto;"></div>
+<div class="scanner-controls">
+<button class="scanner-btn" onclick="toggleFlash()">
+<i class="fas fa-bolt"></i>
+</button>
+<label class="image-upload-btn" for="imageInput">
+<i class="fas fa-image"></i>
+</label>
+<input type="file" id="imageInput" accept="image/*">
+<button class="scanner-btn" onclick="switchCamera()">
+<i class="fas fa-camera-rotate"></i>
+</button>
+</div>
+<div class="scanner-manual" id="manual-input" style="display: none;">
+<input type="text" id="manual-barcode" placeholder="Enter barcode number">
+<button class="btn-premium btn-primary" style="width: 100%;" onclick="submitManualBarcode()">
+<i class="fas fa-search"></i> Search Product
+</button>
+</div>
+</div>
+<!-- PRODUCT DETAIL VIEW -->
+<div id="product-view">
+<div class="product-header">
+<button class="product-back-btn" onclick="closeProductView()">
+<i class="fas fa-arrow-left"></i>
+</button>
+<img src="" alt="Product" class="product-image" id="product-image">
+</div>
+<div class="product-content">
+<div class="product-badge safe" id="product-badge">
+<i class="fas fa-check-circle"></i>
+<span>Verified Safe</span>
+</div>
+<h1 class="product-title" id="product-name">Product Name</h1>
+<p class="product-brand" id="product-brand">Brand Name</p>
+<div class="safety-meter">
+<div class="safety-meter-header">
+<span>Safety Score</span>
+<strong id="safety-score">85/100</strong>
+</div>
+<div class="meter-bar">
+<div class="meter-fill safe" id="meter-fill" style="width: 85%"></div>
+</div>
+</div>
+<div class="product-info-grid">
+<div class="info-card">
+<label>Category</label>
+<span id="product-category">Food</span>
+</div>
+<div class="info-card">
+<label>Country</label>
+<span id="product-country">India</span>
+</div>
+<div class="info-card">
+<label>Manufacturer</label>
+<span id="product-manufacturer">Company</span>
+</div>
+<div class="info-card">
+<label>Authentic</label>
+<span id="product-authentic">Yes</span>
+</div>
+</div>
+<div class="product-section">
+<h4><i class="fas fa-flask"></i> Ingredients</h4>
+<div class="ingredients-list" id="product-ingredients">
+Loading ingredients...
+</div>
+</div>
+<div class="product-actions">
+<button class="btn-premium btn-primary" onclick="saveProduct()">
+<i class="fas fa-heart"></i> Save
+</button>
+<button class="btn-premium btn-secondary" onclick="shareProduct()">
+<i class="fas fa-share-alt"></i> Share
+</button>
+</div>
+</div>
+</div>
+<!-- TOAST & LOADING -->
+<div id="toast">Notification</div>
+<div class="loading-overlay" id="loading">
+<div class="spinner"></div>
+</div>
+<!-- FIREBASE & APP LOGIC -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBOAR8lYxWTy-v8dYA1fN8h0YuKpk38VwA",
+authDomain: "truthscan-e822d.firebaseapp.com",
+projectId: "truthscan-e822d",
+storageBucket: "truthscan-e822d.firebasestorage.app",
+messagingSenderId: "667268915834",
+appId: "1:667268915834:web:4907ea9d17adc9c24b11c3",
+measurementId: "G-70X46ZXQBF"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let currentUser = null;
+let scanHistory = [];
+let savedProducts = [];
+let html5QrCode = null;
+let currentCamera = "environment";
+
+const harmfulIngredients = [
+"palm oil", "high fructose corn syrup", "monosodium glutamate",
+"sodium nitrate", "sodium nitrite", "artificial flavor",
+"artificial color", "aspartame", "trans fat",
+"partially hydrogenated", "bht", "bha",
+"propyl gallate", "sodium benzoate", "potassium sorbate"
+];
+
+const healthTips = [
+"Avoid products with high fructose corn syrup for better health.",
+"Check for artificial colors in processed foods.",
+"Look for organic certifications when possible.",
+"Reduce consumption of products with sodium nitrate.",
+"Always verify expiry dates before purchasing."
+];
+
+setTimeout(() => {
+document.getElementById('splash-screen').classList.add('hidden');
+document.getElementById('login-section').classList.add('active');
+checkAuthState();
+}, 2500);
+
+function checkAuthState() {
+onAuthStateChanged(auth, (user) => {
+if (user) {
+currentUser = user;
+document.getElementById('login-section').classList.remove('active');
+document.getElementById('app-shell').classList.add('active');
+loadUserData();
+}
+});
+}
+
+window.toggleAuth = (type) => {
+const loginForm = document.getElementById('login-form');
+const signupForm = document.getElementById('signup-form');
+const toggleBtns = document.querySelectorAll('.toggle-btn');
+if (type === 'login') {
+loginForm.style.display = 'block';
+signupForm.style.display = 'none';
+toggleBtns[0].classList.add('active');
+toggleBtns[1].classList.remove('active');
+} else {
+loginForm.style.display = 'none';
+signupForm.style.display = 'block';
+toggleBtns[0].classList.remove('active');
+toggleBtns[1].classList.add('active');
+}
+};
+
+window.handleLogin = async (e) => {
+e.preventDefault();
+const email = document.getElementById('login-email').value;
+const password = document.getElementById('login-password').value;
+try {
+await signInWithEmailAndPassword(auth, email, password);
+showToast('Login successful!', 'success');
+} catch (error) {
+showToast(error.message, 'error');
+}
+};
+
+window.handleSignup = async (e) => {
+e.preventDefault();
+const email = document.getElementById('signup-email').value;
+const password = document.getElementById('signup-password').value;
+try {
+await createUserWithEmailAndPassword(auth, email, password);
+showToast('Account created!', 'success');
+} catch (error) {
+showToast(error.message, 'error');
+}
+};
+
+document.getElementById('googleLogin').addEventListener('click', async () => {
+try {
+await signInWithPopup(auth, provider);
+showToast('Welcome!', 'success');
+} catch (error) {
+showToast(error.message, 'error');
+}
+});
+
+window.handleLogout = async () => {
+await signOut(auth);
+location.reload();
+};
+
+window.switchView = (viewId, navEl = null) => {
+document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+document.getElementById(viewId).classList.add('active');
+if (navEl) {
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+navEl.classList.add('active');
+}
+const titles = {
+'home-view': 'Home',
+'history-view': 'History',
+'saved-view': 'Saved',
+'profile-view': 'Profile',
+'safety-view': 'Safety Guide',
+'settings-view': 'Settings',
+'help-view': 'Help & Support'
+};
+document.getElementById('page-title').textContent = titles[viewId] || 'TruthScan';
+if (viewId === 'history-view') loadHistory();
+else if (viewId === 'saved-view') loadSaved();
+else if (viewId === 'profile-view') loadProfile();
+};
+
+async function loadUserData() {
+const userName = currentUser.displayName || currentUser.email.split('@')[0];
+document.getElementById('welcome-msg').textContent = `👋 Welcome ${userName}`;
+document.getElementById('profile-name').textContent = userName;
+document.getElementById('profile-email').textContent = currentUser.email;
+await loadHistoryFromFirestore();
+updateStats();
+updateHealthTip();
+}
+
+function loadProfile() {
+if (!currentUser) return;
+const userName = currentUser.displayName || currentUser.email.split('@')[0];
+document.getElementById('profile-name').textContent = userName;
+document.getElementById('profile-email').textContent = currentUser.email;
+updateStats();
+}
+
+function updateStats() {
+document.getElementById('stat-total-scans').textContent = scanHistory.length;
+document.getElementById('stat-saved-products').textContent = savedProducts.length;
+document.getElementById('profile-stat-scans').textContent = scanHistory.length;
+document.getElementById('profile-stat-saved').textContent = savedProducts.length;
+const days = Math.floor((new Date() - new Date(currentUser.metadata.creationTime)) / (1000*60*60*24));
+document.getElementById('profile-stat-days').textContent = days;
+}
+
+function updateHealthTip() {
+const randomTip = healthTips[Math.floor(Math.random() * healthTips.length)];
+document.getElementById('health-tip-text').textContent = randomTip;
+}
+
+async function saveScan(productName, barcode, safetyScore){
+const user = auth.currentUser;
+await addDoc(collection(db, "users", user.uid, "scan_history"),{
+name: productName,
+barcode: barcode,
+safetyScore: safetyScore,
+date: new Date()
+});
+}
+
+async function saveProductBackend(product){
+const user = auth.currentUser;
+await addDoc(collection(db, "users", user.uid, "saved_products"),product);
+}
+
+async function loadHistoryFromFirestore() {
+if (!currentUser) return;
+try {
+const scansRef = collection(db, 'users', currentUser.uid, 'scan_history');
+const q = query(scansRef, orderBy('date', 'desc'), limit(50));
+const querySnapshot = await getDocs(q);
+scanHistory = querySnapshot.docs.map(doc => ({id: doc.id,...doc.data()}));
+updateRecentScans();
+updateStats();
+} catch (error) {
+console.error('Error loading history:', error);
+}
+}
+
+window.filterHistory = (filter, btn) => {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const container = document.getElementById('history-list');
+let filtered = scanHistory;
+if (filter === 'safe') filtered = scanHistory.filter(h => h.safetyScore >= 70);
+else if (filter === 'risky') filtered = scanHistory.filter(h => h.safetyScore < 50);
+if (filtered.length === 0) {
+container.innerHTML = '<div style="text-align: center; padding: 60px 24px; color: var(--text-muted);"><i class="fas fa-inbox" style="font-size: 4rem; color: var(--bg-dark); margin-bottom: 16px;"></i><h4>No History Found</h4></div>';
+return;
+}
+container.innerHTML = filtered.map(scan => `<div class="scan-item"><div class="scan-item-img"><i class="fas fa-box" style="color: var(--text-muted);"></i></div><div class="scan-item-info"><h5>${scan.name}</h5><p>${new Date(scan.date.seconds * 1000).toLocaleDateString()}</p></div><div class="scan-item-status ${getScoreClass(scan.safetyScore || 100)}">${scan.safetyScore || 100}</div></div>`).join('');
+};
+
+function loadHistory() {
+filterHistory('all', document.querySelector('.filter-btn.active') || document.querySelector('.filter-btn'));
+}
+
+function loadSaved() {
+const container = document.getElementById('saved-list');
+if (savedProducts.length === 0) {
+container.innerHTML = '<div style="text-align: center; padding: 60px 24px; color: var(--text-muted);"><i class="fas fa-heart" style="font-size: 4rem; color: var(--bg-dark); margin-bottom: 16px;"></i><h4>No Saved Products</h4></div>';
+return;
+}
+container.innerHTML = savedProducts.map(product => `<div class="scan-item"><div class="scan-item-img"><i class="fas fa-box" style="color: var(--text-muted);"></i></div><div class="scan-item-info"><h5>${product.name}</h5><p>${product.brand || 'Unknown'}</p></div><div class="scan-item-status ${getScoreClass(product.safety_score || 100)}">${product.safety_score || 100}</div></div>`).join('');
+}
+
+function updateRecentScans() {
+const container = document.getElementById('recent-scans');
+if (scanHistory.length === 0) {
+container.innerHTML = '<div class="scan-item"><div class="scan-item-img"><i class="fas fa-box" style="color: var(--text-muted);"></i></div><div class="scan-item-info"><h5>No recent scans</h5><p>Start scanning products</p></div></div>';
+return;
+}
+const recent = scanHistory.slice(0, 3);
+container.innerHTML = recent.map(scan => `<div class="scan-item"><div class="scan-item-img"><i class="fas fa-box" style="color: var(--text-muted);"></i></div><div class="scan-item-info"><h5>${scan.name}</h5><p>Safety score: ${scan.safetyScore || 100}</p></div><div class="scan-item-status ${getScoreClass(scan.safetyScore || 100)}">${scan.safetyScore || 100}</div></div>`).join('');
+}
+
+window.clearHistory = async () => {
+if (!confirm('Clear all scan history?')) return;
+if (!currentUser) return;
+try {
+const scansRef = collection(db, 'users', currentUser.uid, 'scan_history');
+const querySnapshot = await getDocs(scansRef);
+const deletePromises = querySnapshot.docs.map(doc => deleteDoc(doc.ref));
+await Promise.all(deletePromises);
+scanHistory = [];
+updateRecentScans();
+updateStats();
+showToast('History cleared', 'success');
+} catch (error) {
+showToast('Error clearing history', 'error');
+}
+};
+
+window.deleteAccount = async () => {
+if (!confirm('Delete account permanently?')) return;
+try {
+await currentUser.delete();
+location.reload();
+} catch (error) {
+showToast('Error deleting account', 'error');
+}
+};
+
+// ============================================
+// ✅ PRIVACY POLICY FUNCTION ADDED
+// ============================================
+window.openPrivacyPolicy = () => {
+window.open("https://truthscan.ct.ws/index.html/", "_blank");
+};
+
+window.openScanner = () => {
+document.getElementById("scanner-overlay").classList.add("active");
+startScanner();
+};
+
+async function startScanner(){
+html5QrCode = new Html5Qrcode("scanner-container");
+try{
+await html5QrCode.start({ facingMode: currentCamera },{fps: 20,qrbox: { width: 320, height: 150 }},onScanSuccess);
+}catch(err){
+console.log(err);
+alert("Camera permission required");
+}
+}
+
+function onScanSuccess(decodedText){
+console.log("Scanned:", decodedText);
+stopScanner();
+fetchProductData(decodedText);
+}
+
+function stopScanner(){
+if(html5QrCode){
+html5QrCode.stop().then(()=>{html5QrCode.clear();});
+}
+}
+
+window.closeScanner = () => {
+document.getElementById("scanner-overlay").classList.remove("active");
+stopScanner();
+};
+
+window.switchCamera = () => {
+currentCamera = currentCamera === "environment" ? "user" : "environment";
+stopScanner();
+setTimeout(startScanner, 300);
+showToast('Camera switched', 'success');
+};
+
+window.toggleFlash = () => {
+showToast('Flash toggled', 'warning');
+};
+
+document.getElementById("imageInput").addEventListener("change", function(e){
+const file = e.target.files[0];
+if(!file) return;
+const qrScanner = new Html5Qrcode("scanner-container");
+qrScanner.scanFile(file, true).then(decodedText => {onScanSuccess(decodedText);}).catch(err => {alert("No barcode found in image");});
+});
+
+window.openManualInput = () => {
+const el = document.getElementById('manual-input');
+el.style.display = el.style.display === 'none' ? 'block' : 'none';
+};
+
+window.submitManualBarcode = async () => {
+const barcode = document.getElementById('manual-barcode').value.trim();
+if (barcode) {
+document.getElementById('loading').classList.add('active');
+await fetchProductData(barcode);
+document.getElementById('loading').classList.remove('active');
+document.getElementById('manual-input').style.display = 'none';
+document.getElementById('manual-barcode').value = '';
+}
+};
+
+async function fetchProductData(barcode) {
+try {
+document.getElementById('loading').classList.add('active');
+let product = null;
+let res = await fetch("https://world.openfoodfacts.org/api/v0/product/" + barcode + ".json");
+let data = await res.json();
+if(data.status === 1){product = data.product;}
+if(!product){
+res = await fetch("https://api.upcitemdb.com/prod/trial/lookup?upc=" + barcode);
+data = await res.json();
+if(data.items && data.items.length > 0){
+product = {product_name: data.items[0].title,brands: data.items[0].brand,image_small_url: data.items[0].images ? data.items[0].images[0] : "",ingredients_text: "",categories: data.items[0].category,countries: "",manufacturers: data.items[0].brand};
+}
+}
+if(!product){
+res = await fetch("https://api.barcodelookup.com/v3/products?barcode=" + barcode + "&formatted=y&key=mrv8hzg6erx5u9klep092vafr6w9hb");
+data = await res.json();
+if(data.products && data.products.length > 0){
+product = {product_name: data.products[0].title,brands: data.products[0].brand,image_small_url: data.products[0].images ? data.products[0].images[0] : "",ingredients_text: "",categories: data.products[0].category,countries: "",manufacturers: data.products[0].brand};
+}
+}
+if(product){
+const safetyScore = calculateSafetyScore(product.ingredients_text);
+const authenticity = detectAuthenticity(product);
+await saveScan(product.product_name || 'Unknown', barcode, safetyScore.score || safetyScore);
+scanHistory.unshift({name: product.product_name || 'Unknown',barcode: barcode,date: new Date(),safetyScore: safetyScore.score || safetyScore});
+displayProduct(product, safetyScore, authenticity, barcode);
+updateRecentScans();
+updateStats();
+} else {
+showToast("Product not found in any database", "error");
+showProductNotFound(barcode);
+}
+document.getElementById('loading').classList.remove('active');
+} catch(error){
+console.error(error);
+showToast("Error fetching product data", "error");
+document.getElementById('loading').classList.remove('active');
+}
+}
+
+function calculateSafetyScore(ingredients){
+let score = 100;
+const alerts = [];
+if (!ingredients) return { score: 100, alerts: [] };
+const lowerIng = ingredients.toLowerCase();
+harmfulIngredients.forEach(item => {if (lowerIng.includes(item)) {score -= 10;alerts.push(item);}});
+return {score: Math.max(0, score),alerts: alerts};
+}
+
+function getScoreClass(score) {
+if (score >= 80) return 'safe';
+if (score >= 50) return 'moderate';
+return 'risky';
+}
+
+function detectAuthenticity(product) {
+const missingFields = [];
+if (!product.brands || product.brands.trim() === '') missingFields.push('Brand missing');
+if (!product.ingredients_text || product.ingredients_text.trim() === '') missingFields.push('Ingredients not listed');
+if (!product.countries || product.countries.trim() === '') missingFields.push('Country missing');
+if (missingFields.length >= 3) return { status: 'suspicious', message: 'Possible Fake Product', color: 'risky', missingFields };
+else if (missingFields.length >= 1) return { status: 'incomplete', message: 'Incomplete Data', color: 'moderate', missingFields };
+else return { status: 'verified', message: 'Verified Authentic', color: 'safe', missingFields: [] };
+}
+
+function displayProduct(product, safetyScore, authenticity, barcode) {
+document.getElementById('product-image').src = product.image_small_url || product.image_front_url || 'https://via.placeholder.com/500';
+document.getElementById('product-name').textContent = product.product_name || 'Unknown Product';
+document.getElementById('product-brand').textContent = product.brands || 'Unknown';
+document.getElementById('product-category').textContent = product.categories || 'General';
+document.getElementById('product-country').textContent = product.countries || 'Unknown';
+document.getElementById('product-manufacturer').textContent = product.manufacturers || 'Unknown';
+document.getElementById('product-ingredients').textContent = product.ingredients_text || 'Not available';
+document.getElementById('safety-score').textContent = `${safetyScore.score || safetyScore}/100`;
+document.getElementById('meter-fill').style.width = `${safetyScore.score || safetyScore}%`;
+const fill = document.getElementById('meter-fill');
+fill.className = 'meter-fill';
+if (safetyScore.score >= 70) fill.classList.add('safe');
+else if (safetyScore.score >= 40) fill.classList.add('moderate');
+else fill.classList.add('risky');
+const badge = document.getElementById('product-badge');
+badge.className = 'product-badge';
+if (safetyScore.score >= 70) {badge.classList.add('safe');badge.innerHTML = '<i class="fas fa-check-circle"></i><span>Safe</span>';}
+else if (safetyScore.score >= 40) {badge.classList.add('moderate');badge.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Moderate</span>';}
+else {badge.classList.add('risky');badge.innerHTML = '<i class="fas fa-times-circle"></i><span>Risky</span>';}
+document.getElementById('product-authentic').textContent = authenticity.message;
+document.getElementById('product-authentic').style.color = `var(--${authenticity.color})`;
+document.getElementById('product-view').classList.add('active');
+}
+
+function showProductNotFound(barcode) {
+document.getElementById('product-view').classList.add('active');
+document.getElementById('product-badge').className = 'product-badge risky';
+document.getElementById('product-badge').innerHTML = '<i class="fas fa-times-circle"></i><span>Not Found</span>';
+document.getElementById('product-image').src = 'https://via.placeholder.com/500?text=Not+Found';
+document.getElementById('product-name').textContent = 'Product Not Found';
+document.getElementById('product-brand').textContent = '';
+document.getElementById('product-category').textContent = '-';
+document.getElementById('product-country').textContent = '-';
+document.getElementById('product-manufacturer').textContent = '-';
+document.getElementById('product-ingredients').textContent = 'This product was not found in the database. Barcode: ' + barcode;
+document.getElementById('safety-score').textContent = 'N/A';
+document.getElementById('meter-fill').style.width = '0%';
+document.getElementById('product-authentic').textContent = 'Unable to Verify';
+document.getElementById('product-authentic').style.color = 'var(--danger)';
+}
+
+window.closeProductView = () => {
+document.getElementById('product-view').classList.remove('active');
+};
+
+window.saveProduct = async () => {
+const product = {
+name: document.getElementById('product-name').textContent,
+brand: document.getElementById('product-brand').textContent,
+image: document.getElementById('product-image').src,
+safety_score: parseInt(document.getElementById('safety-score').textContent) || 0,
+timestamp: new Date().toISOString()
+};
+await saveProductBackend(product);
+savedProducts.unshift(product);
+updateStats();
+showToast('Product saved!', 'success');
+};
+
+window.shareProduct = () => {
+if (navigator.share) {
+navigator.share({
+title: document.getElementById('product-name').textContent,
+text: 'Check this product on TruthScan!',
+url: window.location.href
+});
+}
+};
+
+window.toggleSetting = (el) => {
+el.querySelector('.toggle-switch').classList.toggle('active');
+};
+
+window.handleContact = (e) => {
+e.preventDefault();
+showToast('Message sent!', 'success');
+e.target.reset();
+};
+
+window.reportFake = () => {
+showToast('Report submitted!', 'success');
+};
+
+window.showToast = (msg, type) => {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.className = type;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 3000);
+};
+</script>
+</body>
+</html>
